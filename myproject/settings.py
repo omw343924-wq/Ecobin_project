@@ -24,9 +24,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-wnw_5f@9boc(9nd6_u=ieflyw3o6j(!_+omqea&2^4kn^gu9sq'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = os.getenv("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = [
+    "https://ecobin-project-drab.vercel.app/",
     "localhost",
     "127.0.0.1",
 ]
