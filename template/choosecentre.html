@@ -1,0 +1,316 @@
+{% extends 'navbar4.html'%}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f7f9fb;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    .dashboard-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: .3s;
+        height: 100%;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .icon-box {
+        width: 70px;
+        height: 70px;
+        background: #edf9ef;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .icon-box i {
+        font-size: 32px;
+        color: #198754;
+    }
+
+    .card-title {
+        color: #555;
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+
+    .card-value {
+        color: #198754;
+        font-size: 40px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .status {
+        display: inline-flex;
+        align-items: center;
+        background: #edf9ef;
+        color: #198754;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 500;
+        gap: 6px;
+    }
+
+    @media(max-width:768px) {
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+        }
+
+        .icon-box i {
+            font-size: 26px;
+        }
+
+        .card-title {
+            font-size: 16px;
+        }
+
+        .card-value {
+            font-size: 30px;
+        }
+
+    }
+
+    .eco-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+        transition: .3s;
+        overflow: hidden;
+    }
+
+    .eco-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+    }
+
+    .eco-header {
+        background: linear-gradient(90deg, #198754, #39b86f);
+        color: #fff;
+        padding: 18px;
+    }
+
+    .icon-circle {
+        width: 70px;
+        height: 70px;
+        background: #e8f8ec;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+    }
+
+    .icon-circle i {
+        font-size: 34px;
+        color: #198754;
+    }
+
+    .tip-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-top: 18px;
+    }
+
+    .tip-text {
+        color: #6c757d;
+        line-height: 1.8;
+        margin-top: 10px;
+    }
+
+    .tip-list {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+    }
+
+    .tip-list li {
+        margin-bottom: 12px;
+        color: #555;
+        font-size: 15px;
+    }
+
+    .tip-list i {
+        color: #198754;
+        margin-right: 10px;
+    }
+
+    .learn-btn {
+        border-radius: 30px;
+        padding: 10px 28px;
+        font-weight: 600;
+    }
+
+    @media(max-width:768px) {
+
+        .tip-title {
+            font-size: 20px;
+        }
+
+        .tip-text {
+            font-size: 14px;
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+        }
+
+        .icon-circle i {
+            font-size: 28px;
+        }
+
+    }
+
+
+    .main-content {
+        padding: 30px;
+    }
+
+    .search-box,
+    .filter-box {
+        border-radius: 12px;
+    }
+
+    .center-card {
+        border-radius: 20px;
+        border: 1px solid #e5e5e5;
+        transition: 0.3s;
+    }
+
+    .center-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .selected-card {
+        border: 2px solid #198754;
+    }
+
+    .icon-circle {
+        width: 70px;
+        height: 70px;
+        background: #eaf7ef;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: #198754;
+    }
+
+    .bottom-box {
+        border: 2px solid #d6eadb;
+        border-radius: 20px;
+        background: #f8fff9;
+    }
+
+    footer{ 
+        bottom: 0;
+        position: fixed;
+    }
+</style>
+
+
+<div class="container-fluid main-content">
+
+    <!-- Heading -->
+    <div class="row align-items-center mb-4">
+        <div class="col-md-8">
+            <div class="d-flex align-items-center">
+                <i class="bi bi-building text-success fs-1 me-3"></i>
+                <div>
+                    <h2 class="fw-bold mb-1">Choose Center</h2>
+                    <p class="text-muted mb-0">
+                        Select a centre to collect e-waste from.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 text-center">
+            <img src="{% static 'images/png.png' %}" class="img-fluid" width="220" height="100px">
+        </div>
+    </div>
+
+
+
+    <div class="row g-4">
+
+        {% for i in data %}
+
+
+
+        <div class="col-lg-6">
+            <div class="card center-card p-4">
+                <div class="d-flex">
+                    <div class="icon-circle bg-light text-primary">
+                        <i class="bi bi-building"></i>
+                    </div>
+
+                    <div class="ms-3 flex-grow-1">
+                        <h5>
+                                
+                                <span style="color:  rgb(60, 121, 60);"><i class="fa-solid fa-shop"></i> Center-Name:</span>
+                           
+                            {{i.centername}}</h5>
+
+                        <h5>
+
+                               
+                                <span style="color: rgb(60, 121, 60);"> <i class="fa-solid fa-location-pin"></i> Address:</span>
+                           
+                            {{i.address}}
+                        </h5>
+
+                         <h5>
+                           
+                               
+                                <span style="color:  rgb(60, 121, 60);"> <i class="fa-solid fa-recycle"></i>  Ewaste-Type:</span>
+                           
+                            {{i.wastetype}}
+                        </h5>
+
+                       <h5>
+                            
+                               
+                                <span style="color: rgb(60, 121, 60);"> <i class="fa-solid fa-weight-scale"></i>  Weight:</span>
+                            
+                            {{i.weight}} kg
+                        </h5>
+
+                         <h5>
+                          
+                               
+                                <span style="color: rgb(60, 154, 60);"> <i class="fa-solid fa-phone"></i>  Mob-No:</span>
+                          
+                            {{i.number}}
+                        </h5>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% endfor %}
+
+
+{% include 'pickupfooter.html'%}
+
+        {% endblock %}

@@ -1,0 +1,297 @@
+{% extends 'navbar2.html'%}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f7f9fb;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    .dashboard-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: .3s;
+        height: 100%;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .icon-box {
+        width: 70px;
+        height: 70px;
+        background: #edf9ef;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .icon-box i {
+        font-size: 32px;
+        color: #198754;
+    }
+
+    .card-title {
+        color: #555;
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+
+    .card-value {
+        color: #198754;
+        font-size: 40px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .status {
+        display: inline-flex;
+        align-items: center;
+        background: #edf9ef;
+        color: #198754;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 500;
+        gap: 6px;
+    }
+
+    @media(max-width:768px) {
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+        }
+
+        .icon-box i {
+            font-size: 26px;
+        }
+
+        .card-title {
+            font-size: 16px;
+        }
+
+        .card-value {
+            font-size: 30px;
+        }
+
+    }
+
+    .eco-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+        transition: .3s;
+        overflow: hidden;
+    }
+
+    .eco-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+    }
+
+    .eco-header {
+        background: linear-gradient(90deg, #198754, #39b86f);
+        color: #fff;
+        padding: 18px;
+    }
+
+    .icon-circle {
+        width: 70px;
+        height: 70px;
+        background: #e8f8ec;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+    }
+
+    .icon-circle i {
+        font-size: 34px;
+        color: #198754;
+    }
+
+    .tip-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-top: 18px;
+    }
+
+    .tip-text {
+        color: #6c757d;
+        line-height: 1.8;
+        margin-top: 10px;
+    }
+
+    .tip-list {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+    }
+
+    .tip-list li {
+        margin-bottom: 12px;
+        color: #555;
+        font-size: 15px;
+    }
+
+    .tip-list i {
+        color: #198754;
+        margin-right: 10px;
+    }
+
+    .learn-btn {
+        border-radius: 30px;
+        padding: 10px 28px;
+        font-weight: 600;
+    }
+
+    @media(max-width:768px) {
+
+        .tip-title {
+            font-size: 20px;
+        }
+
+        .tip-text {
+            font-size: 14px;
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+        }
+
+        .icon-circle i {
+            font-size: 28px;
+        }
+
+    }
+</style>
+
+
+<section class="container py-4">
+    <div class="row align-items-center">
+
+        <!-- Icon -->
+        <div class="col-auto">
+            <div class="bg-success bg-opacity-10 rounded-4 p-3">
+                <i class="bi bi-geo-alt-fill text-success fs-1"></i>
+            </div>
+        </div>
+
+        <!-- Heading -->
+        <div class="col">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-2">
+                    <li class="breadcrumb-item">
+                        <a href="UserDash.html" class="text-success text-decoration-none">Dashboard</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">
+                        Recycling Centers
+                    </li>
+                </ol>
+            </nav>
+
+            <h1 class="fw-bold display-6 mb-2">
+                Recycling Centers
+                <span class="fs-2">♻️</span>
+            </h1>
+
+            <p class="text-muted mb-0 fs-5">
+                Find certified e-waste recycling centers near you and recycle responsibly.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+
+<!-- Map Section -->
+<div class="container my-4">
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-header bg-primary text-white rounded-top-4">
+            <h5 class="mb-0">
+                <i class="bi bi-geo-alt-fill me-2"></i>
+                Recycling Centers
+            </h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            <iframe width="100%" height="500" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"
+                style="border:0;"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1050.4426613124863!2d79.8579220279836!3d20.612672947701984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a2c9a717707eb0d%3A0x1a48dbc5e3a5627a!2sRK%20Computer%20Sales%20%26%20Service!5e0!3m2!1sen!2sin!4v1784814172448!5m2!1sen!2sin">
+            </iframe>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="d-flex flex-wrap justify-content-center gap-4">
+
+    <!-- Card 1 -->
+    {% for i in data %}
+
+    <!-- Card 2 -->
+    <div class="card shadow-sm border-0 rounded-4" style="width:320px;">
+
+        <div class="card-body">
+           
+
+            <h5 ><b> <i class="fa-solid fa-shop"></i> Shop Name:</b></h5>
+            <h6 style="color:#059343">└──> {{ i.shopname}}</h6>
+
+             <h5><b> <i class="fa-solid fa-user"></i> Owner Name:</b></h5>
+            <h6 style="color:#059343">└──> {{ i.ownername}}</h6>
+
+
+            <h5><b> <i class="fa-solid fa-location-dot"></i> Address:</b></h5>
+            <h6 style="color:#059343">└──>  <i class="bi bi-geo-alt-fill">{{ i.address}}</i></h6>
+
+             <h5><b> <i class="fa-solid fa-clock"></i> Open-Time:</b></h5>
+            <h6 style="color:#059343">└──>  {{ i.openingtime}}</h6>
+            
+
+            <h5><b> <i class="fa-solid fa-clock"></i> Close-Time:</b></h5>
+            <h6 style="color:#059343">└──>  {{ i.closeingtime}}</h6>
+            
+
+           <h5><b> <i class="fa-solid fa-phone"></i> Mob-No:</b></h5>
+            <h4 style="color:#059343">└──>  {{ i.number}}</h4>
+            
+
+           
+
+
+
+
+        </div>
+
+
+
+    </div>
+    {% endfor %}
+
+
+</div>
+
+
+
+{% include 'recyclingfooter.html'%}
+
+
+{% endblock %}

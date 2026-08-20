@@ -1,0 +1,482 @@
+{% extends 'navbar.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 16px;
+        color: #333;
+
+        background-image: url("{% static 'images/bg ecobin.jpeg' %}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        min-height: 100vh;
+    }
+
+
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+        padding: 30px;
+    }
+
+
+    .img-hero-2 {
+        max-width: 450px;
+        width: 100%;
+        height: auto;
+    }
+
+
+    #logo {
+        width: 100%;
+        text-align: center;
+    }
+
+
+    .img-hero-1 {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+    }
+
+
+    .icons {
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        margin: auto;
+    }
+
+
+    .form {
+        margin-top: 0;
+        width: 100%;
+        max-width: 420px;
+    }
+
+
+    #dia {
+        margin: 0;
+    }
+
+
+    .btn {
+        width: 200px;
+    }
+
+
+    .inp {
+        width: 100%;
+    }
+
+
+    .marketplace {
+        width: 200px;
+        padding: 5px;
+        border-radius: 7px;
+    }
+
+
+    @media(max-width:768px) {
+
+        .navbar-nav {
+            text-align: center;
+        }
+
+        .login-card {
+            padding: 20px;
+        }
+
+        .img-hero-1 {
+            max-width: 250px;
+        }
+
+        .img-hero-2 {
+            max-width: 250px;
+        }
+
+        #dia {
+            text-align: center;
+        }
+
+        .form {
+            max-width: 100%;
+        }
+
+        .marketplace {
+            width: 100%;
+        }
+
+        .btn {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+
+<div class="container min-vh-100 d-flex align-items-center py-5">
+
+    <div class="row w-100 align-items-center g-4">
+
+
+        <!-- =============================== -->
+        <!-- LEFT SIDE -->
+        <!-- =============================== -->
+
+        <div class="col-12 col-lg-6 text-center text-lg-start">
+
+            <div id="dia"
+                 class="text-center text-lg-start mb-4">
+
+                <h1 class="fw-bold display-5">
+
+                    Smart Solution For<br>
+
+                    <span style="color: green; font-size: 20px;">
+                        Cleaner Tomorrow.
+                    </span>
+
+                </h1>
+
+                <div class="p1 mt-2 text-secondary">
+
+                    <p class="fs-6">
+                        Join us in creating a cleaner,
+                        <br>
+                        safer and greener planet.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="img1 d-flex flex-column
+                        align-items-center
+                        align-items-lg-start
+                        gap-3">
+
+                <div id="logo">
+
+                    <img src="{% static 'images/logo.png' %}"
+                         class="img-fluid img-hero-1"
+                         alt="EcoBin Logo">
+
+                </div>
+
+
+                <div>
+
+                    <img src="{% static 'images/icon.png' %}"
+                         class="img-fluid img-hero-2"
+                         alt="EcoBin">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =============================== -->
+        <!-- RIGHT SIDE LOGIN -->
+        <!-- =============================== -->
+
+        <div class="col-12 col-lg-6
+                    d-flex justify-content-center">
+
+
+            <form action=""
+                  method="post"
+                  class="form"
+                  name="myform">
+
+                {% csrf_token %}
+
+
+                <!-- =============================== -->
+                <!-- ECOBIN LOGO -->
+                <!-- =============================== -->
+
+                <div class="logo1">
+
+                    <div class="text-center mb-3">
+
+                        <img src="{% static 'images/ecobin logo copy.png' %}"
+                             class="img-fluid"
+                             style="max-width: 300px;
+                                    height: auto;
+                                    margin-top: -20px;"
+                             alt="EcoBin Logo">
+
+                    </div>
+
+
+                    <!-- =============================== -->
+                    <!-- HEADING -->
+                    <!-- =============================== -->
+
+                    <div class="text-center mb-4">
+
+                        <h2 style="color: green;
+                                   margin-top: -20px;">
+
+                            <b>Welcome Back!</b>
+
+                        </h2>
+
+                        <h6 class="text-muted">
+                            Login to your account
+                        </h6>
+
+                        <hr style="width: 50px;
+                                   color: green;
+                                   margin: 10px auto;
+                                   border-top: 3px solid green;
+                                   opacity: 1;">
+
+                    </div>
+
+
+                    <!-- =============================== -->
+                    <!-- DJANGO MESSAGES -->
+                    <!-- =============================== -->
+
+                    {% if messages %}
+
+                        {% for message in messages %}
+
+                            <div class="alert alert-danger"
+                                 role="alert">
+
+                                {{ message }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+
+
+                    <!-- =============================== -->
+                    <!-- EMAIL -->
+                    <!-- =============================== -->
+
+                    <div class="mb-3">
+
+                        <label for="email"
+                               class="form-label">
+
+                             <i class="fa-solid fa-envelope"></i> Email address
+
+                        </label>
+
+                        <input type="email"
+                               class="form-control inp"
+                               id="email"
+                               name="email"
+                               placeholder="Enter your email"
+                               required>
+
+                        <div id="emailHelp"
+                             class="form-text">
+
+                            Never share your email with anyone else.
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- =============================== -->
+                    <!-- PASSWORD -->
+                    <!-- =============================== -->
+
+                    <div class="mb-3">
+
+                        <label for="password"
+                               class="form-label">
+
+                           <i class="fa-solid fa-lock"></i> Password
+
+                        </label>
+
+                        <input type="password"
+                               class="form-control inp"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               required>
+
+                    </div>
+
+
+
+                    <!-- =============================== -->
+                    <!-- MARKETPLACE -->
+                    <!-- =============================== -->
+
+                    <div class="mb-3">
+
+                        <label for="marketplace"
+                               class="form-label">
+
+                            <i class="fa-solid fa-shop"></i> Marketplace
+
+                        </label>
+
+                        <select class="form-select marketplace"
+                                name="role"
+                                id="marketplace"
+                                required>
+
+                            <option value="">
+                                Select Marketplace
+                            </option>
+
+                            <option value="Seller">
+                                Seller
+                            </option>
+
+                            <option value="Buyer">
+                                Buyer
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- =============================== -->
+                    <!-- REMEMBER ME -->
+                    <!-- =============================== -->
+
+                    <div class="mb-4 form-check">
+
+                        <input type="checkbox"
+                               class="form-check-input"
+                               id="exampleCheck1">
+
+                        <label class="form-check-label"
+                               for="exampleCheck1">
+
+                            Remember me
+
+                        </label>
+
+                    </div>
+
+
+
+                    <!-- =============================== -->
+                    <!-- LOGIN BUTTON -->
+                    <!-- =============================== -->
+
+                    <div class="text-center">
+
+                        <button type="submit"
+                                class="btn btn-primary
+                                       w-100 py-2">
+
+                            Login &rarr;
+
+                        </button>
+
+                    </div>
+
+
+                    <br>
+
+
+                    <p class="text-center">
+                        -------- Or Continue with --------
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- =============================== -->
+                <!-- GOOGLE / MICROSOFT -->
+                <!-- =============================== -->
+
+                <div>
+
+                    <div class="d-flex
+                                flex-column
+                                flex-sm-row
+                                justify-content-between
+                                gap-3">
+
+
+                        <!-- GOOGLE -->
+
+                        <button type="button"
+                                class="btn btn-light
+                                       border
+                                       d-flex
+                                       align-items-center
+                                       justify-content-center
+                                       gap-2">
+
+                            <img src="{% static 'images/google.jpg' %}"
+                                 alt="Google"
+                                 width="20"
+                                 height="20">
+
+                            Google
+
+                        </button>
+
+
+
+                        <!-- MICROSOFT -->
+
+                        <button type="button"
+                                class="btn btn-light
+                                       border
+                                       d-flex
+                                       align-items-center
+                                       justify-content-center
+                                       gap-2">
+
+                            <img src="{% static 'images/microsoft.jpg' %}"
+                                 alt="Microsoft"
+                                 width="20"
+                                 height="20">
+
+                            Microsoft
+
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+{% endblock %}

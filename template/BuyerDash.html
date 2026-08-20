@@ -1,0 +1,494 @@
+{% extends 'navbar4.html'%}
+
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background: #f7f9fb;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    .dashboard-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: .3s;
+        height: 100%;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .icon-box {
+        width: 70px;
+        height: 70px;
+        background: #edf9ef;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .icon-box i {
+        font-size: 32px;
+        color: #198754;
+    }
+
+    .card-title {
+        color: #555;
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+
+    .card-value {
+        color: #198754;
+        font-size: 40px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .status {
+        display: inline-flex;
+        align-items: center;
+        background: #edf9ef;
+        color: #198754;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 500;
+        gap: 6px;
+    }
+
+    @media(max-width:768px) {
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+        }
+
+        .icon-box i {
+            font-size: 26px;
+        }
+
+        .card-title {
+            font-size: 16px;
+        }
+
+        .card-value {
+            font-size: 30px;
+        }
+
+    }
+
+    .eco-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+        transition: .3s;
+        overflow: hidden;
+    }
+
+    .eco-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+    }
+
+    .eco-header {
+        background: linear-gradient(90deg, #198754, #39b86f);
+        color: #fff;
+        padding: 18px;
+    }
+
+    .icon-circle {
+        width: 70px;
+        height: 70px;
+        background: #e8f8ec;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+    }
+
+    .icon-circle i {
+        font-size: 34px;
+        color: #198754;
+    }
+
+    .tip-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-top: 18px;
+    }
+
+    .tip-text {
+        color: #6c757d;
+        line-height: 1.8;
+        margin-top: 10px;
+    }
+
+    .tip-list {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+    }
+
+    .tip-list li {
+        margin-bottom: 12px;
+        color: #555;
+        font-size: 15px;
+    }
+
+    .tip-list i {
+        color: #198754;
+        margin-right: 10px;
+    }
+
+    .learn-btn {
+        border-radius: 30px;
+        padding: 10px 28px;
+        font-weight: 600;
+    }
+
+    @media(max-width:768px) {
+
+        .tip-title {
+            font-size: 20px;
+        }
+
+        .tip-text {
+            font-size: 14px;
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+        }
+
+        .icon-circle i {
+            font-size: 28px;
+        }
+
+    }
+
+    body {
+        background: #f3f6f4;
+        font-family: Arial, sans-serif;
+    }
+
+    .chat-container {
+        width: 100%;
+        max-width: 500px;
+        margin: 50px auto;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Header */
+    .chat-header {
+        background: #198754;
+        color: white;
+        padding: 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .bot-icon {
+        width: 45px;
+        height: 45px;
+        background: white;
+        color: #198754;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 22px;
+    }
+
+    /* Chat Area */
+    .chat-body {
+        min-height: 300px;
+        max-height: 400px;
+        overflow-y: auto;
+        padding: 20px;
+    }
+
+    .bot-message {
+        background: #e8f5ee;
+        padding: 12px 15px;
+        border-radius: 5px 15px 15px 15px;
+        width: fit-content;
+        max-width: 85%;
+        margin-bottom: 20px;
+    }
+
+    .user-message {
+        background: #198754;
+        color: white;
+        padding: 12px 15px;
+        border-radius: 15px 5px 15px 15px;
+        margin-left: auto;
+        width: fit-content;
+        max-width: 85%;
+        margin-top: 12px;
+        margin-bottom: 12px;
+    }
+
+    /* Suggestion Cards */
+    .suggestions {
+        padding: 0 20px 20px;
+    }
+
+    .suggestion-card {
+        border: 1px solid #dce5df;
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+        background: #fff;
+    }
+
+    .suggestion-card:hover {
+        background: #e8f5ee;
+        transform: translateY(-2px);
+        border-color: #198754;
+    }
+
+    .suggestion-card span {
+        font-size: 20px;
+        margin-right: 8px;
+    }
+</style>
+
+
+<div class="container-fluid mt-4">
+
+    <div class="row g-4">
+
+        <div class="col-xl-6 col-lg-6 col-md-6">
+
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body">
+
+                    <div class="d-flex align-items-center">
+
+                        <div class="bg-success bg-opacity-10 rounded-circle d-flex justify-content-center align-items-center"
+                            style="width:75px;height:75px;">
+
+                            <i class="bi bi-clipboard-check fs-2 text-success"></i>
+
+                        </div>
+
+                        <div class="ms-4">
+
+                            <p class="text-muted">Total Centers</p>
+
+                            <h1 class="fw-bold mb-0">{{totalcen}}</h1>
+
+                           
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+      
+
+
+
+        <div class="col-xl-6 col-lg-6 col-md-6">
+
+            <div class="card shadow-sm border-0 rounded-4 h-100">
+                <div class="card-body">
+
+                    <div class="d-flex align-items-center">
+
+                        <div class="bg-primary bg-opacity-10 rounded-circle d-flex justify-content-center align-items-center"
+                            style="width:75px;height:75px;">
+
+                            <i class="bi bi-geo-alt-fill fs-2 text-primary"></i>
+
+                        </div>
+
+                        <div class="ms-4">
+
+                            <p class="text-muted">Current Status</p>
+
+                            <h2 class="fw-bold mb-0">Available</h2>
+
+                            <p class="text-secondary">
+                                Ready to Collect
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<br>
+<br>
+
+
+
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-6">
+
+
+
+              
+
+                    <div class="bot-icon">
+                        🤖
+                    </div>
+
+                    <div>
+                        <h5 class="mb-0">EcoBin Assistant</h5>
+                        <small>● Online</small>
+                    </div>
+
+                </div>
+
+
+                <!-- Chat Messages -->
+                <div class="chat-body" id="chatBody">
+
+                    <div class="bot-message">
+                        👋 Hello! I am your EcoBin Smart Assistant.
+                        <br>
+                        How can I help you today?
+                    </div>
+
+                </div>
+
+
+                <!-- Clickable Options -->
+                <div class="suggestions">
+
+                    <div class="suggestion-card" onclick="addMessage(
+                    'What is E-Waste?',
+                    'E-waste means discarded electronic devices such as mobiles, laptops, computers and batteries.'
+                )">
+
+                        <span>💻</span>
+                        What is E-Waste?
+
+                    </div>
+
+
+                    <div class="suggestion-card" onclick="addMessage(
+                    'How can I recycle E-Waste?',
+                    'You can submit your old electronic devices to an authorized e-waste collection or recycling center.'
+                )">
+
+                        <span>♻️</span>
+                        How can I recycle E-Waste?
+
+                    </div>
+
+
+                    <div class="suggestion-card" onclick="addMessage(
+                    'Why recycle E-Waste?',
+                    'Recycling helps reduce pollution, recover useful materials and protect the environment.'
+                )">
+
+                        <span>🌍</span>
+                        Why recycle E-Waste?
+
+                    </div>
+
+
+                    <div class="suggestion-card" onclick="addMessage(
+                    'What items are accepted?',
+                    'Items such as mobiles, laptops, computers, chargers, keyboards and other electronic devices can be recycled.'
+                )">
+
+                        <span>📱</span>
+                        What items are accepted?
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <script>
+
+                function addMessage(question, answer) {
+
+                    let chatBody = document.getElementById("chatBody");
+
+                   
+                    let userMessage = document.createElement("div");
+
+                    userMessage.className = "user-message";
+                    userMessage.innerText = question;
+
+                    chatBody.appendChild(userMessage);
+
+
+                    
+                    chatBody.scrollTop = chatBody.scrollHeight;
+
+
+                   
+                    setTimeout(function () {
+
+                        let botMessage = document.createElement("div");
+
+                        botMessage.className = "bot-message";
+                        botMessage.innerText = "🤖 " + answer;
+
+                        chatBody.appendChild(botMessage);
+
+                       
+                        chatBody.scrollTop = chatBody.scrollHeight;
+
+                    }, 500);
+
+                }
+
+            </script>
+
+
+</div>
+</div>
+
+
+                       
+
+       
+
+   
+
+
+
+
+
+
+{% include 'buyerfooter.html'%}
+
+
+{% endblock %}

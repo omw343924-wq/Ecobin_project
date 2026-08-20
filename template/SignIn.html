@@ -1,0 +1,585 @@
+{% extends 'navbar.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+    body {
+        background-image: url("{% static 'images/back.jpeg' %}");
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+    .rs {
+        margin-left: 120px;
+    }
+
+    .rs1 {
+        color: green;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        margin-left: 95px;
+    }
+
+    .rs2 {
+        margin-left: 137px;
+        font-size: 25px;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+
+    button {
+        width: 350px;
+    }
+
+    .list ul li {
+        list-style-type: square;
+    }
+
+    .l2 {
+        color: rgb(1, 135, 1);
+    }
+
+    .recycle {
+        margin-left: 120px;
+        margin-top: 280px;
+    }
+
+    .recycle {
+        animation: float 4s ease-in-out infinite;
+        transition: transform .4s ease;
+        filter: drop-shadow(0 15px 30px rgba(0, 0, 0, .15));
+    }
+
+    .add {
+        width: 470px;
+    }
+
+    .id {
+        width: 470px;
+    }
+</style>
+
+
+<div class="container-fluid">
+
+    <div class="row">
+
+        <!-- LEFT SIDE -->
+
+        <div class="col-md-6">
+
+            <div class="recycle">
+
+                <img src="{% static 'images/bin.png' %}"
+                     class="img-fluid"
+                     style="width: 750px; height: 650px;">
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="col-md-6">
+
+            <div class="rs">
+
+                <img src="{% static 'images/ecobin logo copy.png' %}"
+                     class="img-fluid"
+                     style="width: 350px; height: 250px;">
+
+            </div>
+
+
+            <div class="rs1">
+
+                <h1>
+                    <b>Sign In To Your Account</b>
+                </h1>
+
+            </div>
+
+
+            <div class="rs2">
+
+                <p>
+                    Welcome Back,<br>
+                    Continue your journey towards a cleaner, greener Tomorrow
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <form id="signupForm" class="row g-3" method="post">
+
+                    {% csrf_token %}
+
+
+                    <!-- Messages -->
+
+                    {% if messages %}
+
+                        {% for message in messages %}
+
+                            <div class="alert alert-danger"
+                                 style="width:470px;">
+
+                                {{ message }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+
+                    <!-- FULL NAME -->
+
+                    <div class="col-12 mb-1">
+
+                        <label for="fullname"
+                               class="form-label">
+
+                            <i class="fa-solid fa-user"></i> Full Name
+
+                        </label>
+
+                        <input type="text"
+                               class="form-control id"
+                               id="fullname"
+                               name="fullname"
+                               placeholder="Enter your full name"
+                               required>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="col-12 mb-1">
+
+                        <label for="email"
+                               class="form-label">
+
+                           <i class="fa-solid fa-envelope"></i> Email
+
+                        </label>
+
+                        <input type="email"
+                               class="form-control id"
+                               id="email"
+                               name="email"
+                               placeholder="Enter your email"
+                               required>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="col-12 mb-1">
+
+                        <label for="password"
+                               class="form-label">
+
+                            <i class="fa-solid fa-lock"></i> Password
+
+                        </label>
+
+                        <input type="password"
+                               class="form-control id"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               required>
+
+                    </div>
+
+    {% if form.password.errors %}
+        <div class="text-danger">
+            {{ form.password.errors }}
+        </div>
+    {% endif %}
+
+    <div id="passwordClientError" class="text-danger" style="display:none;"></div>
+
+
+                    <!-- ADDRESS -->
+
+                    <div class="col-12 mb-1">
+
+                        <label for="address"
+                               class="form-label">
+
+                           <i class="fa-solid fa-location-dot"></i> Address
+
+                        </label>
+
+                        <input type="text"
+                               class="form-control add"
+                               id="address"
+                               name="address"
+                               placeholder="1234 Main St"
+                               required>
+
+                    </div>
+
+
+                    <!-- CITY -->
+
+                    <div class="col-12 mb-1">
+
+                        <label for="city"
+                               class="form-label">
+
+                           <i class="fa-solid fa-city"></i> City
+
+                        </label>
+
+                        <input type="text"
+                               class="form-control id"
+                               id="city"
+                               name="city"
+                               placeholder="Enter your city"
+                               required>
+
+                    </div>
+
+
+                    <!-- STATE -->
+
+                    <div class="col-12 mb-1">
+
+                        <label for="state"
+                               class="form-label">
+
+                          <i class="fa-solid fa-location-pin"></i> State
+
+                        </label>
+
+                        <select id="state"
+                                class="form-select id"
+                                name="state"
+                                required>
+
+                            <option value="">
+                               <i class="fa-solid fa-check"></i> Choose...
+                            </option>
+
+                            <option value="Andhra Pradesh">
+                                Andhra Pradesh
+                            </option>
+
+                            <option value="Arunachal Pradesh">
+                                Arunachal Pradesh
+                            </option>
+
+                            <option value="Assam">
+                                Assam
+                            </option>
+
+                            <option value="Bihar">
+                                Bihar
+                            </option>
+
+                            <option value="Chhattisgarh">
+                                Chhattisgarh
+                            </option>
+
+                            <option value="Goa">
+                                Goa
+                            </option>
+
+                            <option value="Gujarat">
+                                Gujarat
+                            </option>
+
+                            <option value="Haryana">
+                                Haryana
+                            </option>
+
+                            <option value="Himachal Pradesh">
+                                Himachal Pradesh
+                            </option>
+
+                            <option value="Jharkhand">
+                                Jharkhand
+                            </option>
+
+                            <option value="Karnataka">
+                                Karnataka
+                            </option>
+
+                            <option value="Kerala">
+                                Kerala
+                            </option>
+
+                            <option value="Madhya Pradesh">
+                                Madhya Pradesh
+                            </option>
+
+                            <option value="Maharashtra">
+                                Maharashtra
+                            </option>
+
+                            <option value="Manipur">
+                                Manipur
+                            </option>
+
+                            <option value="Meghalaya">
+                                Meghalaya
+                            </option>
+
+                            <option value="Mizoram">
+                                Mizoram
+                            </option>
+
+                            <option value="Nagaland">
+                                Nagaland
+                            </option>
+
+                            <option value="Odisha">
+                                Odisha
+                            </option>
+
+                            <option value="Punjab">
+                                Punjab
+                            </option>
+
+                            <option value="Rajasthan">
+                                Rajasthan
+                            </option>
+
+                            <option value="Sikkim">
+                                Sikkim
+                            </option>
+
+                            <option value="Tamil Nadu">
+                                Tamil Nadu
+                            </option>
+
+                            <option value="Telangana">
+                                Telangana
+                            </option>
+
+                            <option value="Tripura">
+                                Tripura
+                            </option>
+
+                            <option value="Uttar Pradesh">
+                                Uttar Pradesh
+                            </option>
+
+                            <option value="Uttarakhand">
+                                Uttarakhand
+                            </option>
+
+                            <option value="West Bengal">
+                                West Bengal
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- MARKETPLACE / ROLE -->
+
+                    <div>
+
+                        <select
+                            style="width: 200px; padding: 2px; border-radius: 7px;"
+                            name="role"
+                            required>
+
+                            <option value="">
+                               <i class="fa-solid fa-shop"></i> Marketplace
+                            </option>
+
+                            <option value="Seller">
+                                Seller
+                            </option>
+
+                            <option value="Buyer">
+                                Buyer
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <br>
+
+
+                    <!-- INFORMATION -->
+
+                    <div class="list">
+
+                        <ul>
+
+                            <li>
+                                Market-place Selection Required
+                            </li>
+
+                            <li>
+                                Enter Proper Email Entity's
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- TERMS -->
+
+                    <div class="col-12">
+
+                        <div class="form-check">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                id="gridCheck"
+                                required>
+
+                            <label
+                                class="form-check-label l2"
+                                for="gridCheck">
+
+                                I agree to the Term of Service and
+                                <br>
+                                Privacy policy
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <br>
+
+
+                    <!-- SIGN IN BUTTON -->
+
+                    <div class="col-12">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary">
+
+                            Sign In
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- OR -->
+
+                    <p style="margin-left: 120px;">
+
+                        -----OR-----
+
+                    </p>
+
+
+                    <!-- GOOGLE -->
+
+                    <div class="link">
+
+                        <button
+                            type="button"
+                            class="btn btn-light border d-flex align-items-center gap-2">
+
+                            <img
+                                src="{% static 'images/google.jpg' %}"
+                                alt="Google"
+                                width="20"
+                                height="20">
+
+                            Continue with Google
+
+                        </button>
+
+
+                        <br>
+
+
+                        <!-- MICROSOFT -->
+
+                        <button
+                            type="button"
+                            class="btn btn-light border d-flex align-items-center gap-2">
+
+                            <img
+                                src="{% static 'images/microsoft.jpg' %}"
+                                alt="Microsoft"
+                                width="20"
+                                height="20">
+
+                            Continue with Microsoft
+
+                        </button>
+
+                    </div>
+
+
+                    <br>
+                    <br>
+
+
+                    <!-- SIGN UP -->
+
+                    <p style="margin-left: 120px;">
+
+                        Don't have an account?
+
+                        <a href="{% url 'signin' %}">
+                            Create Account
+                        </a>
+
+                    </p>
+
+
+                </form>
+
+                <script>
+                    (function(){
+                        const form = document.getElementById('signupForm');
+                        const pwdError = document.getElementById('passwordClientError');
+                        const pwdInput = document.getElementById('password');
+                        const pwdPattern = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+
+                        if (!form) return;
+
+                        form.addEventListener('submit', function(e){
+                            const val = pwdInput.value || '';
+                            if (!pwdPattern.test(val)){
+                                e.preventDefault();
+                                pwdError.style.display = 'block';
+                                pwdError.textContent = 'Password must be at least 8 characters and include uppercase, lowercase, number, and special character.';
+                                pwdInput.focus();
+                                return false;
+                            }
+                            // clear previous error
+                            pwdError.style.display = 'none';
+                            pwdError.textContent = '';
+                        });
+                    })();
+                </script>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

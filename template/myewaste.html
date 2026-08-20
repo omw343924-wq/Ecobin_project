@@ -1,0 +1,233 @@
+{% extends 'navbar2.html'%}
+
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background: #f7f9fb;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    .dashboard-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: .3s;
+        height: 100%;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .icon-box {
+        width: 70px;
+        height: 70px;
+        background: #edf9ef;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .icon-box i {
+        font-size: 32px;
+        color: #198754;
+    }
+
+    .card-title {
+        color: #555;
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+
+    .card-value {
+        color: #198754;
+        font-size: 40px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .status {
+        display: inline-flex;
+        align-items: center;
+        background: #edf9ef;
+        color: #198754;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 500;
+        gap: 6px;
+    }
+
+    @media(max-width:768px) {
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+        }
+
+        .icon-box i {
+            font-size: 26px;
+        }
+
+        .card-title {
+            font-size: 16px;
+        }
+
+        .card-value {
+            font-size: 30px;
+        }
+
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center">
+
+        <h1 class="fw-bold">
+            My E-Waste 🌿
+        </h1>
+
+        <a href="{% url 'addinventory'%}"><button class="btn btn-success">
+                <i class="bi bi-plus-lg"></i>
+                Add New E-Waste
+            </button></a>
+
+    </div>
+
+    <p class="text-muted">
+        Manage and track all your e-waste items.
+    </p>
+
+    <!-- Tabs -->
+
+
+    <!-- Cards -->
+
+    <div class="row g-4 mb-4 main">
+
+        <div class="col-lg-6 col-md-6 ">
+
+            <div class="card stat-card" id="card">
+
+                <div class="card-body">
+
+                    <i class="bi bi-box fs-1 text-success"></i>
+
+                    <h2>{{totalitem}}</h2>
+                    <p>Total Items</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6 col-md-6">
+
+            <div class="card stat-card" id="card">
+
+                <div class="card-body">
+
+                    <i class="bi bi-tree fs-1 text-success"></i>
+
+                    <h2>{{totalweight}} Kg</h2>
+
+                    <p>Total Weight</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+<!-- Search -->
+
+
+<!-- Table -->
+
+<center>
+    <div class="container-fluid">
+
+        <table class="table align-middle">
+
+            <thead>
+
+                <tr>
+                    <th>Center Name</th>
+
+                    <th>Category</th>
+
+                    <th>Qty</th>
+
+                    <th>Weight</th>
+
+                    <th>Condition</th>
+
+                    <th>Action</th>
+
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+
+                    {% for i in data %}
+
+                    <td>{{i.centername}}</td>
+                    <td>{{i.category}}</td>
+                    <td>{{i.quantity}}</td>
+                    <td>{{i.weight}}</td>
+                    <td>{{i.condition}}</td>
+                    <td><a href="{% url 'delete' i.id   %}" class="btn btn-danger" onclick="alert('Record deleted !!!')"><i class="fa-solid fa-trash"></i></a></td>
+
+                    <br>
+                    
+
+
+
+
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+</center>
+
+
+<br>
+
+
+<center>
+    <div class="footer-banner mt-4">
+
+        🌿 Together, we can build a cleaner and greener tomorrow.
+
+    </div>
+</center>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+{% endblock %}

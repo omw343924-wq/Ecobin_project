@@ -1,0 +1,94 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <title>Homepage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css"
+        integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .menu {
+            margin-left: 20%;
+            font-size: 20px;
+
+        }
+
+        .menu ul li a {
+            padding: 10px 20px;
+            gap: 20px;
+        }
+
+        .bg {
+            width: 100%;
+            height: 550px;
+        }
+
+        .b1:hover {
+            background-color: rgb(8, 8, 215);
+        }
+
+        
+    </style>
+</head>
+
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <img src="{% static 'images/ecobin logo copy.png' %}" width="150px" height="100px">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse menu " id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="{% url 'home'%}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="{% url 'aboutus'%}" style="color: black;">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="{% url 'awareness3'%}">Awareness</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="{% url 'news'%}">News</a>
+                    </li>
+
+                   
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'contact'%}" style="color: black;">Contact Us</a>
+                    </li>
+
+                    <a href="{% url 'signin'%}"><button type="button" class="btn btn-success btn-lg b1"
+                            style="margin-left: 40px; width: 210px; ">Sign In</button></a>
+                    <a href="{% url 'loginpage'%}"><button type="button" class="btn btn-success btn-lg b1"
+                            style="margin-left: 40px; width: 210px;">Login</button></a>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+   
+ {% block content %}
+    {% endblock %}
+
+</body>
+
+</html>

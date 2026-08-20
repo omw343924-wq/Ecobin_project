@@ -1,0 +1,151 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoBin</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Main content takes available space */
+        .page-content {
+            flex: 1;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            width: 100%;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Main Page Content -->
+    <main class="page-content">
+
+        {% block contect %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4"
+            style="background-color:#2f2f2f !important;">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <!-- Logo and Description -->
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+
+                    <h5 class="fw-bold text-success mb-1">
+
+                        <img src="{% static 'images/ecobin logo copy.png' %}"
+                             style="width:100px; height:70px; object-fit:contain;">
+
+                        EcoBin
+
+                    </h5>
+
+                    <p class="mb-0 text-light">
+                        Smart E-Waste Management System
+                    </p>
+
+                </div>
+
+
+                <!-- Links -->
+                <div class="col-md-6 text-center text-md-end">
+
+                    <a href="{% url 'buyerdash' %}"
+                       class="text-decoration-none text-light mx-2">
+                        Dashboard
+                    </a>
+
+                    <a href="{% url 'collectoraddress' %}"
+                       class="text-decoration-none text-light mx-2">
+                        Collector Details
+                    </a>
+
+                    <a href="{% url 'choosecentre' %}"
+                       class="text-decoration-none text-light mx-2">
+                        Choose Center
+                    </a>
+
+                    <a href="{% url 'mypickups' %}"
+                       class="text-decoration-none text-light mx-2">
+                       Center Overview
+                    </a>
+
+
+                    <!-- Social Icons -->
+                    <div class="mt-3">
+
+                        <a href="https://www.facebook.com/"
+                           class="text-success me-3 fs-5">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/?hl=en"
+                           class="text-success me-3 fs-5">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+
+                        <a href="https://x.com/"
+                           class="text-success fs-5">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <hr class="border-secondary my-3">
+
+
+            <!-- Copyright -->
+            <div class="text-center">
+
+                <small class="text-light">
+                    © 2026 EcoBin. Designed for a Cleaner & Greener Future 🌿
+                </small>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

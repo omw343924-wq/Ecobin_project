@@ -1,0 +1,248 @@
+{% extends 'Navbar3.html'%}
+
+{% load static %}
+
+
+{% block content %}
+
+
+    <style>
+
+        body {
+            background: #f4f8f6;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #333;
+        }
+
+        /* Page Header */
+        .page-title {
+            color: #198754;
+            font-weight: 700;
+        }
+
+        .page-subtitle {
+            color: #777;
+        }
+
+        /* Feedback Card */
+        .feedback-card {
+            border: none;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .feedback-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.13);
+        }
+
+        /* Card Header */
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .user-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #e7f6ed;
+            color: #198754;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .user-email {
+            color: #777;
+            font-size: 13px;
+            margin: 3px 0 0;
+            word-break: break-word;
+        }
+
+        /* Information */
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 11px;
+            font-size: 14px;
+        }
+
+        .info-item i {
+            color: #198754;
+            font-size: 16px;
+            width: 20px;
+        }
+
+        /* Subject */
+        .subject-badge {
+            display: inline-block;
+            background: #e8f6ee;
+            color: #198754;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 7px 13px;
+            border-radius: 20px;
+        }
+
+        /* Message */
+        .message-box {
+            margin-top: 15px;
+            background: #f7f8f8;
+            border-radius: 12px;
+            padding: 15px;
+            min-height: 100px;
+        }
+
+        .message-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #198754;
+            margin-bottom: 7px;
+        }
+
+        .message-text {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 576px) {
+
+            .page-title {
+                font-size: 25px;
+            }
+
+            .feedback-card {
+                border-radius: 15px;
+            }
+
+            .card-body {
+                padding: 20px !important;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid px-3 px-md-4 py-4 py-md-5">
+
+    <!-- Page Heading -->
+    <div class="mb-4">
+
+        <h2 class="page-title">
+            <i class="bi bi-chat-square-text me-2"></i>
+            User Feedback
+        </h2>
+
+        <p class="page-subtitle mb-0">
+            View feedback and messages submitted by users.
+        </p>
+
+    </div>
+
+
+    <!-- Feedback Cards -->
+    <div class="row g-4">
+
+
+        
+       
+             {% for i in data %}
+        <!-- Feedback 4 -->
+        <div class="col-12 col-md-6 col-xl-4">
+
+            <div class="card feedback-card">
+
+                <div class="card-body p-4">
+
+                    <div class="feedback-header">
+
+
+                        <div class="user-icon">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+
+                        <div>
+                            <h5 class="user-name">
+                                {{i.name}}
+                            </h5>
+
+
+
+                            <p class="user-email">
+                                {{i.email}}
+                            </p>
+                            
+                        </div>
+
+                <pre>                    <a href="{% url 'deleterecord' i.id   %}" class="btn btn-danger" onclick="alert('Record deleted successfully!!!')"><i class="fa-solid fa-trash"></i></a></pre>
+
+
+                    </div>
+
+
+                    <div class="mt-3">
+
+                        <div class="info-item">
+                            <i class="bi bi-telephone-fill"></i>
+                            <span>{{i.number}}</span>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="subject-badge">
+                                <i class="bi bi-tag-fill me-1"></i>
+                                {{i.subject}}
+                            </span>
+                        </div>
+
+
+                        <div class="message-box">
+
+                            <div class="message-title">
+                                <i class="bi bi-chat-left-text me-1"></i>
+                                Message
+                            </div>
+
+                            <p class="message-text">
+                                {{i.msg}}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+         
+        {%endfor%}
+
+
+    </div>
+
+</div>
+
+{% endblock %}

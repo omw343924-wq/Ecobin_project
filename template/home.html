@@ -1,0 +1,70 @@
+{% extends 'navbar.html'%}
+
+{% load static %}
+
+{% block content %}
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+<div class="bkg">
+    <img src="{% static 'images/bkg.png' %}" class="img-fluid" style="width: 100%; height: 450px;">
+</div>
+<br>
+<center>
+    <p style="color: green;">Why Choose Us?</p>
+</center>
+<center>
+    <h3>Making E-waste Management Simple & Responsible </h3>
+</center>
+<br>
+
+
+</div>
+</div>
+<div class="container-fluid cardmain ">
+    <div class="row">
+        <div class="col-md-3 c1">
+            <div class="card" style="width: 18rem ml; ">
+                <img src="{% static 'images/pickup.jpeg' %}" class="card-img-top" style="height: 300px; width: 100%;">
+                <div class="card-body">
+                    <h5 class="card-title"><b>Easy Pickup</b></h5>
+                    <p class="card-text">We make e-waste disopsal easy with doorstep Pickup Service</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 c1">
+            <div class="card" style="width: 18rem ml;">
+                <img src="{% static 'images/recycle.jpeg' %}" class="card-img-top" style="height: 300px; width: 100%;">
+                <div class="card-body">
+                    <h5 class="card-title"><b>Responsible Recycling</b></h5>
+                    <p class="card-text">We follow Eco-freindly process to recycle e-waste safely.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 c1">
+            <div class="card" style="width: 18rem ml;">
+                <img src="{% static 'images/ds.jpeg' %}" class="card-img-top" style="height: 300px; width: 100%;">
+                <div class="card-body">
+
+                    <h5 class="card-title"><b>Data security</b></h5>
+                    <p class="card-text">Your data security is our priority . we ensure safe data destruction. </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 c1">
+            <div class="card" style="width: 18rem ml;">
+                <img src="{% static 'images/efriend.jpeg' %}" class="card-img-top" style="height: 300px; width: 100%;">
+                <div class="card-body">
+                    <h5 class="card-title"><b>Eco-Friendly</b></h5>
+                    <p class="card-text">We are committed to reducing pollution and protecting our planet. </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<br>
+
+ {% include 'contactfooter.html'%}
+{% endblock %}

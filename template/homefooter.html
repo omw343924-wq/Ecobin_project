@@ -1,0 +1,73 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+        .foot {
+            padding: 20px;
+        }
+
+        .c1 {
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+        }
+
+        .c1:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(65, 35, 35, 0.2);
+            overflow: hidden;
+        }
+
+        footer a {
+            text-decoration: none;
+            color: white;
+        }
+        </style>
+<body>
+     {%block contect %}
+   
+
+    <footer>
+        <div class="container-fluid bg-dark foot">
+            <div class="row">
+                <div class="col-md-3">
+                    <img src="{% static 'images/ecobin logo copy.png' %}" class="card-img-top"
+                        style="height: 90px; width: 150px;">
+                    <p style="color: white;">Smart E-waste management for<br> a cleaner and sustainable future.</p>
+                </div>
+                <div class="col-md-3 " style="color: white;">
+                 <h4>Quicks Links</h4><br>
+                      <a href="{% url 'home'%}"><p>Home</p></a>
+                   <a href="{% url 'aboutus'%}"> <p>About Us</p></a>
+
+                </div>
+                <div class="col-md-3 " style="color: white;">
+                    <br>
+                     <a href="{% url 'awareness3'%}"> <p>Awereness</p></a>
+                    <a href="{% url 'news'%}"> <p>News</p></a>
+                    
+
+                   <a href="{% url 'contact'%}"><p> Contact US </p></a> 
+                </div>
+                <div class="col-md-3">
+                    <h3 style="color: white; margin-top: 5px;">Follow Us On..</h3>
+                    <img src="{% static 'images/footicons.png' %}" class="card-img-top"
+                        style="height: 150px; width: 280px;">
+
+                </div>
+
+
+            </div>
+        </div>
+    </footer>
+   
+    
+ {% endblock %}
+</body>
+</html>

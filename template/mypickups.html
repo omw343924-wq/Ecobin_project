@@ -1,0 +1,247 @@
+{% extends 'navbar4.html'%}
+
+{% load static %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f7f9fb;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    .dashboard-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: .3s;
+        height: 100%;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .icon-box {
+        width: 70px;
+        height: 70px;
+        background: #edf9ef;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .icon-box i {
+        font-size: 32px;
+        color: #198754;
+    }
+
+    .card-title {
+        color: #555;
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+
+    .card-value {
+        color: #198754;
+        font-size: 40px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .status {
+        display: inline-flex;
+        align-items: center;
+        background: #edf9ef;
+        color: #198754;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 500;
+        gap: 6px;
+    }
+
+    @media(max-width:768px) {
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+        }
+
+        .icon-box i {
+            font-size: 26px;
+        }
+
+        .card-title {
+            font-size: 16px;
+        }
+
+        .card-value {
+            font-size: 30px;
+        }
+
+    }
+
+    .eco-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+        transition: .3s;
+        overflow: hidden;
+    }
+
+    .eco-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+    }
+
+    .eco-header {
+        background: linear-gradient(90deg, #198754, #39b86f);
+        color: #fff;
+        padding: 18px;
+    }
+
+    .icon-circle {
+        width: 70px;
+        height: 70px;
+        background: #e8f8ec;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+    }
+
+    .icon-circle i {
+        font-size: 34px;
+        color: #198754;
+    }
+
+    .tip-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-top: 18px;
+    }
+
+    .tip-text {
+        color: #6c757d;
+        line-height: 1.8;
+        margin-top: 10px;
+    }
+
+    .tip-list {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+    }
+
+    .tip-list li {
+        margin-bottom: 12px;
+        color: #555;
+        font-size: 15px;
+    }
+
+    .tip-list i {
+        color: #198754;
+        margin-right: 10px;
+    }
+
+    .learn-btn {
+        border-radius: 30px;
+        padding: 10px 28px;
+        font-weight: 600;
+    }
+
+    @media(max-width:768px) {
+
+        .tip-title {
+            font-size: 20px;
+        }
+
+        .tip-text {
+            font-size: 14px;
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+        }
+
+        .icon-circle i {
+            font-size: 28px;
+        }
+
+    }
+</style>
+
+<div class="container-fluid py-4">
+
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+
+        <div>
+            <h2 class="fw-bold">
+                <i class="bi bi-calendar-check text-success me-2"></i>
+                Center Overview..
+            </h2>
+            <p class="text-muted mb-0">
+                View your completed e-waste pickups.
+            </p>
+        </div>
+
+
+    </div>
+
+
+    <div class="card shadow-sm border-0 rounded-4 mb-3">
+        <div class="card-body">
+
+            {% for i in data %}
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-1 col-md-2 col-3 text-center">
+                    <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex justify-content-center align-items-center"
+                        style="width:70px;height:70px;">
+                        <i class="bi bi-printer fs-2 text-success"></i>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-4 col-9 mt-3 mt-md-0">
+                    <h4 class="fw-bold mb-1">{{i.centername}}</h4>
+                </div>
+
+                <div class="col-lg-5 col-md-4 mt-3 mt-lg-0">
+                    <i class="bi bi-geo-alt-fill text-success me-2"></i>
+                    {{i.address}}
+                </div>
+
+                <div class="col-lg-3 col-md-2 text-lg-end mt-3 mt-lg-0">
+                    <span class="badge bg-success-subtle text-success fs-6 px-4 py-2">
+                        {{i.number}}
+                    </span>
+                </div>
+
+            </div>
+            <br>
+
+             {% endfor %}
+             
+            
+        </div>
+       
+    </div>
+
+    
+
+</div>
+
+
+
+{% include 'pickupfooter.html'%}
+
+{% endblock %}

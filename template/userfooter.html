@@ -1,0 +1,107 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    
+        .eco-footer {
+            background: linear-gradient(90deg, #eef9f0, #f8fcf9);
+            border: 1px solid #d9f0df;
+            border-radius: 20px;
+            padding: 20px 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .05);
+        }
+
+        .footer-icon {
+            width: 60px;
+            height: 60px;
+            background: #e8f8ec;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .footer-icon i {
+            font-size: 30px;
+            color: #198754;
+        }
+
+        .eco-footer h6 {
+            font-size: 20px;
+        }
+
+        .eco-footer p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        @media(max-width:768px) {
+
+            .eco-footer {
+                text-align: center;
+                padding: 18px;
+            }
+
+            .eco-footer .d-flex {
+                flex-direction: column;
+                align-items: center !important;
+            }
+
+            .footer-icon {
+                margin-right: 0 !important;
+                margin-bottom: 15px;
+            }
+
+            .eco-footer h6 {
+                font-size: 18px;
+            }
+
+            .eco-footer p {
+                font-size: 14px;
+            }
+
+        }
+</style>
+<body>
+     {%block contect %}
+
+      <footer>
+     
+        <div class="container-fluid mt-4">
+            <div class="eco-footer">
+
+                <div class="d-flex align-items-center flex-wrap">
+
+                    <div class="footer-icon me-3">
+                        <img src="{% static 'images/ecobin logo copy.png' %}" class="img-fluid">
+                    </div>
+
+                    <div>
+                        <h6 class="mb-1 fw-bold text-success">
+                            Together, We Can Build a Greener Tomorrow
+                        </h6>
+
+                        <p class="mb-0 text-muted">
+                            Thank you for choosing EcoBin. Every recycled device helps create a cleaner,
+                            healthier, and more sustainable future.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+     {% endblock %}
+
+    
+</body>
+</html>

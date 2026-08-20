@@ -1,0 +1,394 @@
+{% extends 'navbar2.html'%}
+
+{% load static %}
+
+
+{% block content %}
+
+
+<style>
+    body {
+        background: #f7f9fb;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    .dashboard-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: .3s;
+        height: 100%;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .icon-box {
+        width: 70px;
+        height: 70px;
+        background: #edf9ef;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .icon-box i {
+        font-size: 32px;
+        color: #198754;
+    }
+
+    .card-title {
+        color: #555;
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+
+    .card-value {
+        color: #198754;
+        font-size: 40px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .status {
+        display: inline-flex;
+        align-items: center;
+        background: #edf9ef;
+        color: #198754;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 500;
+        gap: 6px;
+    }
+
+    @media(max-width:768px) {
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+        }
+
+        .icon-box i {
+            font-size: 26px;
+        }
+
+        .card-title {
+            font-size: 16px;
+        }
+
+        .card-value {
+            font-size: 30px;
+        }
+
+    }
+
+    .eco-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, .08);
+        transition: .3s;
+        overflow: hidden;
+    }
+
+    .eco-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+    }
+
+    .eco-header {
+        background: linear-gradient(90deg, #198754, #39b86f);
+        color: #fff;
+        padding: 18px;
+    }
+
+    .icon-circle {
+        width: 70px;
+        height: 70px;
+        background: #e8f8ec;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+    }
+
+    .icon-circle i {
+        font-size: 34px;
+        color: #198754;
+    }
+
+    .tip-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-top: 18px;
+    }
+
+    .tip-text {
+        color: #6c757d;
+        line-height: 1.8;
+        margin-top: 10px;
+    }
+
+    .tip-list {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+    }
+
+    .tip-list li {
+        margin-bottom: 12px;
+        color: #555;
+        font-size: 15px;
+    }
+
+    .tip-list i {
+        color: #198754;
+        margin-right: 10px;
+    }
+
+    .learn-btn {
+        border-radius: 30px;
+        padding: 10px 28px;
+        font-weight: 600;
+    }
+
+    @media(max-width:768px) {
+
+        .tip-title {
+            font-size: 20px;
+        }
+
+        .tip-text {
+            font-size: 14px;
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+        }
+
+        .icon-circle i {
+            font-size: 28px;
+        }
+
+    }
+
+    #schedule a:hover {
+        background-color: blue;
+    }
+</style>
+
+<br>
+<br>
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 hi">
+            <h1><b>Welcome Back! 🌿</b></h1>
+            <h2 style="font-family: Arial, Helvetica, sans-serif;">Let's recycle for a greener future..</h2>
+            <br>
+            <br><br><br>
+
+
+
+        </div>
+        <div class="col-md-6">
+
+            <img src="{% static 'images/chatgpt.png' %}" class="img-fluid" width="650px" height="450px">
+        </div>
+    </div>
+
+
+</div>
+
+</div>
+
+
+<div class="container py-5">
+
+    <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-xl-6 col-lg-6 col-md-6">
+            <div class="card dashboard-card">
+                <div class="card-body p-4">
+
+                    <div class="d-flex">
+
+                        <div class="icon-box">
+                            <i class="bi bi-recycle"></i>
+                        </div>
+
+                        <div class="ms-3">
+
+                            <div class="card-title">
+                                Total E-Waste (Weight)
+                            </div>
+
+                            <div class="card-value">
+                                {{totalweight}} KG
+                            </div>
+
+                            
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="col-xl-6 col-lg-6 col-md-6">
+            <div class="card dashboard-card">
+                <div class="card-body p-4">
+
+                    <div class="d-flex">
+
+                        <div class="icon-box">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </div>
+
+                        <div class="ms-3">
+
+                            <div class="card-title">
+                                Recycling Centers
+                            </div>
+
+                            <div class="card-value">
+                                {{totalcenter}}
+                            </div>
+
+                            
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+       
+
+</div>
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-5 col-md-6">
+
+            <div class="card eco-card">
+
+                <div class="eco-header">
+                    <h4 class="mb-0">
+                        <i class="bi bi-lightbulb-fill me-2"></i>
+                        Eco Tips
+                    </h4>
+                </div>
+
+                <div class="card-body text-center p-4">
+
+                    <div class="icon-circle">
+                        <i class="bi bi-recycle"></i>
+                    </div>
+
+                    <h3 class="tip-title">
+                        Recycle Smarter ♻️
+                    </h3>
+
+                    <p class="tip-text">
+                        Always remove batteries, chargers, and accessories before
+                        disposing of electronic devices. This improves recycling efficiency
+                        and keeps hazardous materials out of landfills.
+                    </p>
+
+                    <ul class="tip-list text-start">
+                        <li><i class="bi bi-check-circle-fill"></i>Separate batteries from devices.</li>
+
+                        <li><i class="bi bi-check-circle-fill"></i>Keep e-waste clean and dry.</li>
+
+                        <li><i class="bi bi-check-circle-fill"></i>Donate working electronics whenever possible.
+                        </li>
+
+                        <li><i class="bi bi-check-circle-fill"></i>Use authorized EcoBin recycling centers.</li>
+                    </ul>
+
+
+
+                </div>
+
+            </div>
+
+        </div>
+        <div class="col-lg-5 col-md-6">
+
+            <div class="card eco-card">
+
+                <div class="eco-header">
+                    <h4 class="mb-0">
+                        <i class="bi bi-lightbulb-fill me-2"></i>
+                        Eco Tips
+                    </h4>
+                </div>
+
+                <div class="card-body text-center p-4">
+
+                    <div class="icon-circle">
+                        <i class="bi bi-pc-display"></i>
+                    </div>
+
+                    <h3 class="tip-title">
+                        Extend Device Life 🌱
+                    </h3>
+
+                    <p class="tip-text">
+                        Before replacing your electronics, consider repairing, upgrading,
+                        or donating them. Extending the life of devices helps reduce
+                        e-waste and conserves valuable natural resources.
+                    </p>
+
+                    <ul class="tip-list text-start">
+
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Repair devices instead of replacing them.
+                        </li>
+
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Donate working gadgets to schools or NGOs.
+                        </li>
+
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Delete personal data before recycling.
+                        </li>
+
+                        <li>
+                            <i class="bi bi-check-circle-fill"></i>
+                            Choose rechargeable batteries whenever possible.
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+</div>
+
+ {% include 'userfooter.html'%}
+
+{% endblock %}
